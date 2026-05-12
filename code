@@ -1,0 +1,21 @@
+int flameSensorPin = 2;  // Pin for flame sensor 
+int buzzerPin = 9; // Pin for buzzer 
+int ledPin = 8; 
+void setup() { 
+  pinMode(flameSensorPin, INPUT); 
+  pinMode(buzzerPin, OUTPUT); 
+  pinMode(ledPin, OUTPUT); 
+  Serial.begin(9600); // Start serial communication 
+}
+void loop() { 
+  int flameDetected = digitalRead(flameSensorPin); 
+  if (flameDetected == HIGH) { // Flame detected 
+  digitalWrite(buzzerPin, HIGH); // Activate buzzer 
+  digitalWrite(ledPin, HIGH);     // Turn on LED 
+  Serial.println("Fire detected!"); 
+  } else { 
+    digitalWrite(buzzerPin, LOW);  // Deactivate buzzer 
+    digitalWrite(ledPin, LOW);      // Turn off LED 
+    }
+  delay(1000); // Check every second
+}
